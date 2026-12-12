@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "views": [
+    {
+      "id": "1o0qcomw32",
+      "name": "Gantt",
+      "color": 7,
+      "icon": "gantt",
+      "expression": {
+        "kind": "group",
+        "combinator": "and",
+        "children": [
+          {
+            "kind": "condition",
+            "field": "status",
+            "op": "in",
+            "value": [
+              "Active",
+              "Review",
+              "Backlog"
+            ]
+          }
+        ]
+      },
+      "sort": "starred:desc,lastUpdated:desc",
+      "columns": {
+        "groupBy": "none",
+        "rows": "tasks",
+        "titleLines": 2,
+        "category": false,
+        "tags": false,
+        "assignee": false,
+        "reviewer": false,
+        "planned": false,
+        "actual": false,
+        "created": false,
+        "lastUpdated": false,
+        "size": false
+      },
+      "type": "gantt",
+      "createdAt": 1797042064090,
+      "updatedAt": 1797042064090
+    },
+    {
+      "id": "55gllziv9u",
+      "name": "Blocked",
+      "color": 17,
+      "icon": "pause",
+      "position": 3,
+      "expression": {
+        "kind": "group",
+        "combinator": "and",
+        "children": [
+          {
+            "kind": "condition",
+            "field": "status",
+            "op": "notIn",
+            "value": [
+              "Done",
+              "Canceled"
+            ]
+          },
+          {
+            "kind": "condition",
+            "field": "blocked",
+            "op": "isTrue"
+          }
+        ]
+      },
+      "createdAt": 1797042064090,
+      "updatedAt": 1797042064090
+    },
+    {
+      "id": "c0uffv80kb",
+      "name": "Specs",
+      "color": 12,
+      "expression": {
+        "kind": "group",
+        "combinator": "and",
+        "children": [
+          {
+            "kind": "condition",
+            "field": "status",
+            "op": "in",
+            "value": [
+              "Backlog",
+              "Active",
+              "Review"
+            ]
+          }
+        ]
+      },
+      "sort": "manual",
+      "columns": {
+        "groupBy": "category",
+        "rows": "tree",
+        "chart": {
+          "bar": [
+            "assignee",
+            "reviewer",
+            "days"
+          ],
+          "timeScale": "day"
+        },
+        "category": false,
+        "tags": false,
+        "assignee": false,
+        "reviewer": false,
+        "planned": false,
+        "actual": false,
+        "created": false,
+        "lastUpdated": false,
+        "size": false
+      },
+      "type": "normal",
+      "position": 0,
+      "icon": "file",
+      "createdAt": 1797042064090,
+      "updatedAt": 1797042209563,
+      "specSort": "manual",
+      "specExpression": {
+        "kind": "group",
+        "combinator": "and",
+        "children": []
+      }
+    },
+    {
+      "id": "gm50s9zt5b",
+      "name": "Changed",
+      "color": 3,
+      "icon": "changes",
+      "position": 4,
+      "expression": {
+        "kind": "group",
+        "combinator": "and",
+        "children": [
+          {
+            "kind": "condition",
+            "field": "changed",
+            "op": "isTrue"
+          }
+        ]
+      },
+      "createdAt": 1797042064090,
+      "updatedAt": 1797042064090
+    },
+    {
+      "id": "o6hgycefcg",
+      "name": "Recent Tasks",
+      "color": 5,
+      "icon": "history",
+      "position": 1,
+      "expression": {
+        "kind": "group",
+        "combinator": "and",
+        "children": [
+          {
+            "kind": "condition",
+            "field": "status",
+            "op": "in",
+            "value": [
+              "Active",
+              "Review",
+              "Backlog"
+            ]
+          }
+        ]
+      },
+      "sort": "starred:desc,lastUpdated:desc",
+      "columns": {
+        "groupBy": "none",
+        "rows": "tasks",
+        "category": true,
+        "tags": true,
+        "assignee": true,
+        "reviewer": true,
+        "planned": true,
+        "actual": true,
+        "created": true,
+        "lastUpdated": true,
+        "size": true
+      },
+      "type": "normal",
+      "createdAt": 1797042064090,
+      "updatedAt": 1797042064090
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+設定に書く名前,言語モデル,ライセンス,取得元,ファイルの名前,ファイルの大きさ,会話の形,確認状況
+qwen3-4b(既定),Qwen3 4B,Apache 2.0,Hugging Face の Qwen/Qwen3-4B-GGUF(版 bc640142 を固定。開発元の配布),Qwen3-4B-Q4_K_M.gguf,2.50 GB,ChatML(考えの過程を出さない),取得・読み込み・例文 37 件の整形を実機で確かめた(2026-12-12)
+qwen3.5-4b,Qwen3.5 4B,Apache 2.0,Hugging Face の unsloth/Qwen3.5-4B-GGUF(版 e87f1764 を固定。開発元は GGUF を配っていない),Qwen3.5-4B-Q4_K_M.gguf,2.74 GB,ChatML(考えの過程を出さない),同上
+phi-4-mini,Phi-4-mini,MIT,Hugging Face の unsloth/Phi-4-mini-instruct-GGUF(版 78eb92a4 を固定。開発元は GGUF を配っていない),Phi-4-mini-instruct-Q4_K_M.gguf,2.49 GB,Phi-4 の形,同上
+gemma-4-e4b,Gemma 4 E4B,Apache 2.0,Hugging Face の google/gemma-4-E4B-it-qat-q4_0-gguf(版 4b4a2c1d を固定。開発元の配布),gemma-4-E4B_q4_0-it.gguf,5.15 GB,Gemma 4 の形,同上

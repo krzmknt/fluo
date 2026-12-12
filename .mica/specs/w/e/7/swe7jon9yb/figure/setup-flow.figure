@@ -1,0 +1,23 @@
+figure {
+  schemaVersion: 1;
+  node install "インストールの\nコマンドを 1 回実行" { frame: { x: 0; y: 0; width: 200; height: 60; }; }
+  node resident "常駐の登録と起動\n音声認識モデルの取得" { frame: { x: 260; y: 0; width: 200; height: 60; }; }
+  node guide "メニューバー表示が\n権限の許可を案内" { frame: { x: 520; y: 0; width: 200; height: 60; }; }
+  node done "最初の貼り付けが成功" { frame: { x: 0; y: 140; width: 200; height: 60; }; }
+
+  node mic "最初の録音\nマイク権限を許可" {
+    frame: { x: 260; y: 140; width: 200; height: 60; };
+    color: blue;
+  }
+
+  node access "アクセシビリティ権限\nシステム設定でオン" {
+    frame: { x: 520; y: 140; width: 200; height: 60; };
+    color: blue;
+  }
+
+  edge install -> resident "" {}
+  edge resident -> guide "" {}
+  edge guide -> access "" {}
+  edge mic -> done "" {}
+  edge access -> mic "" {}
+}

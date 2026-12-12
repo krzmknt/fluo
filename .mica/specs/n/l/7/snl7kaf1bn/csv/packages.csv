@@ -1,0 +1,14 @@
+パッケージ,中身,実行ファイルが呼ぶ関数,依存してよい Fluo のパッケージ
+fluo,実行ファイル。層を制御部につなぎ、メインスレッドの待ち受けを回す,なし,すべて
+fluo-core,共通の部分,なし,なし
+fluo-control,制御部,"spawn(layers, settings, config_errors, options) → 制御部の窓口(Handle)",fluo-core
+fluo-config,設定,"ensure_files(paths)、Defaults::for_memory(memory)、Store::load_with(paths, defaults)、watch(store, interval, on_update)、apply_change(paths, change)",fluo-core
+fluo-models,モデルのファイルの取得,なし(音声認識と LLM 整形のパッケージが Fetcher を使う),なし
+fluo-record,録音,create() → Recorder,fluo-core
+fluo-asr,音声認識(ローカル実行),create_with_monitor(paths) → Transcriber と、用意の進み具合をほかのスレッドから読む口(Monitor)。catalog::physical_memory() → 端末のメモリ,fluo-core、fluo-models
+fluo-rules,規則整形,create() → RuleFormatter,fluo-core
+fluo-llm,LLM 整形(ローカル実行)と、クラウド実行も使う整形プロンプト、意味改変の検査、まとまりへの分割,create_with_monitor(paths) → LlmFormatter と、取得の進み具合と読み込みの有無をほかのスレッドから読む口(Monitor),fluo-core、fluo-models
+fluo-cloud,クラウド実行(音声認識と LLM 整形)、API キー,create_transcriber(paths) → Transcriber、create_formatter(paths) → LlmFormatter、run_key_command(args) → 終了の番号、monthly_usage(paths) → 当月の合計の長さ、key_is_set(provider) → API キーが設定されているか,fluo-core、fluo-llm(整形プロンプトと意味改変の検査だけ。llama.cpp は含めない)
+fluo-paste,貼り付け,create() → Paster,fluo-core
+fluo-hotkey,ホットキー,create(sink) → HotkeyLayer。sink は開始・終了の通知の送り先(TriggerSink),fluo-core
+fluo-menubar,メニューバー表示,create_with_feed(paths) → MenubarLayer と、制御部が伝えないことを伝える口(Feed),fluo-core

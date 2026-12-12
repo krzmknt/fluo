@@ -1,0 +1,7 @@
+設定に書く名前,音声認識モデル,量子化,ファイルの名前,ファイルの大きさ,取得元
+large-v3-turbo,Whisper large-v3-turbo,端末のメモリで決める(16 GB 以上は量子化なし、16 GB 未満は 5 ビット量子化),(下の 2 行のどちらか),(同左),(同左)
+large-v3-turbo-full,Whisper large-v3-turbo,量子化なし,ggml-large-v3-turbo.bin,1.62 GB,Hugging Face の ggerganov/whisper.cpp(版 5359861c を固定)
+large-v3-turbo-q5,Whisper large-v3-turbo,5 ビット量子化,ggml-large-v3-turbo-q5_0.bin,0.57 GB,同上
+kotoba-whisper-v2.0,kotoba-whisper v2.0,端末のメモリで決める(同上),(下の 2 行のどちらか),(同左),(同左)
+kotoba-whisper-v2.0-full,kotoba-whisper v2.0,量子化なし,ggml-kotoba-whisper-v2.0.bin,1.52 GB,Hugging Face の kotoba-tech/kotoba-whisper-v2.0-ggml(版 e3a0cf6a を固定)
+kotoba-whisper-v2.0-q5,kotoba-whisper v2.0,5 ビット量子化,ggml-kotoba-whisper-v2.0-q5_0.bin,0.54 GB,同上

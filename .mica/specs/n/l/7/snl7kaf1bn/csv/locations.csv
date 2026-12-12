@@ -1,0 +1,9 @@
+もの,既定の場所,場所を替える環境変数,書式
+設定ファイル,~/.config/fluo/config.toml,FLUO_CONFIG_DIR(ディレクトリ),TOML
+ユーザー辞書,~/.config/fluo/dictionary.toml,FLUO_CONFIG_DIR(ディレクトリ),TOML
+モデルのファイル,~/Library/Application Support/fluo/models/ の直下,FLUO_DATA_DIR(models の親のディレクトリ),取得を終えたものは「名前」、取得の途中のものは「名前.part」
+ログ,~/Library/Logs/fluo/fluo.log,FLUO_LOG_DIR(ディレクトリ),1 件 1 行のテキスト
+クラウド実行へ送った発話の長さの記録,~/Library/Application Support/fluo/cloud-usage.json,FLUO_DATA_DIR(ディレクトリ),JSON。月(YYYY-MM)ごとの合計の長さ(ミリ秒)だけ
+API キー,macOS のキーチェーン(サービスの名前 fluo、アカウントの名前は事業者の名前),なし,キーチェーンの項目
+常駐アプリが 1 つだけ動いていることの印,~/Library/Application Support/fluo/fluo.lock,FLUO_DATA_DIR(ディレクトリ),動いている常駐アプリのプロセスの番号を書いたファイル。常駐アプリが OS のファイルの鍵を掛けて持つ
+権限の案内を済ませた印,~/Library/Application Support/fluo/permission-guide-shown,FLUO_DATA_DIR(ディレクトリ),空のファイル。あれば、起動時に権限の案内を自分からは始めない

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" font-family="-apple-system, 'Hiragino Sans', sans-serif" font-size="12">
+  <defs>
+    <g id="idle" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6.5" y="1.7" width="5" height="9" rx="2.5"/>
+      <path d="M3.8 8.3a5.2 5.2 0 0 0 10.4 0"/>
+      <path d="M9 13.5v2.8M6.3 16.3h5.4"/>
+    </g>
+    <g id="recording" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="6.5" y="1.7" width="5" height="9" rx="2.5" fill="currentColor"/>
+      <path d="M3.8 8.3a5.2 5.2 0 0 0 10.4 0"/>
+      <path d="M9 13.5v2.8M6.3 16.3h5.4"/>
+      <path d="M1.4 4.2v3.6M16.6 4.2v3.6" stroke-width="1.6"/>
+    </g>
+    <g id="processing" fill="currentColor" stroke="none">
+      <circle cx="3.2" cy="9" r="1.8"/>
+      <circle cx="9" cy="9" r="1.8"/>
+      <circle cx="14.8" cy="9" r="1.8"/>
+    </g>
+    <g id="error" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 2.3 16.6 15.6H1.4Z"/>
+      <path d="M9 7.2v3.8"/>
+      <circle cx="9" cy="13.3" r="0.5" fill="currentColor" stroke-width="0.8"/>
+    </g>
+  </defs>
+  <rect width="400" height="150" fill="#ffffff"/>
+  <g fill="#333333" text-anchor="middle">
+    <text x="130" y="18">待機</text>
+    <text x="200" y="18">録音中</text>
+    <text x="270" y="18">処理中</text>
+    <text x="340" y="18">エラー</text>
+  </g>
+  <text x="12" y="57" fill="#333333">明るい表示</text>
+  <rect x="90" y="30" width="300" height="44" rx="6" fill="#e9e9eb"/>
+  <g color="#1d1d1f" stroke="#1d1d1f">
+    <use href="#idle" transform="translate(112 34) scale(2)"/>
+    <use href="#recording" transform="translate(182 34) scale(2)"/>
+    <use href="#processing" transform="translate(252 34) scale(2)"/>
+    <use href="#error" transform="translate(322 34) scale(2)"/>
+  </g>
+  <text x="12" y="117" fill="#333333">暗い表示</text>
+  <rect x="90" y="90" width="300" height="44" rx="6" fill="#28282a"/>
+  <g color="#f5f5f7" stroke="#f5f5f7">
+    <use href="#idle" transform="translate(112 94) scale(2)"/>
+    <use href="#recording" transform="translate(182 94) scale(2)"/>
+    <use href="#processing" transform="translate(252 94) scale(2)"/>
+    <use href="#error" transform="translate(322 94) scale(2)"/>
+  </g>
+</svg>

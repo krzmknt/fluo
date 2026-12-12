@@ -1,0 +1,6 @@
+層,事業者の名前(cloud_provider),モデルの名前(cloud_model),API の宛先,API キーの渡し方,確認状況
+音声認識,groq,whisper-large-v3-turbo,https://api.groq.com/openai/v1/audio/transcriptions,Authorization: Bearer,公式の文書で確認(2026-12-12)
+音声認識,openai,gpt-4o-mini-transcribe,https://api.openai.com/v1/audio/transcriptions,Authorization: Bearer,公式の文書で確認(2026-12-12)。事業者が 2027-02-26 に止めると告知している
+音声認識,openai,gpt-4o-transcribe,https://api.openai.com/v1/audio/transcriptions,Authorization: Bearer,公式の文書で確認(2026-12-12)。事業者が 2027-02-26 に止めると告知している
+音声認識,openai,gpt-transcribe,https://api.openai.com/v1/audio/transcriptions,Authorization: Bearer,公式の文書で確認(2026-12-12)。上の 2 つの後継として事業者が勧める
+LLM 整形,anthropic,claude-haiku-5-5,https://api.anthropic.com/v1/messages,x-api-key(anthropic-version は 2026-10-21),公式の文書で確認(2026-12-12)

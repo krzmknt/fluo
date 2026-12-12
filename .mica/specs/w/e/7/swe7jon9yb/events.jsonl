@@ -1,0 +1,17 @@
+{"ts":"2026-12-12T03:18:16.218Z","kind":"lifecycle","op":"create","detail":"spec","actor":"unknown","id":"fec31480-403c-4268-8146-b5b3cc3f30b7"}
+{"ts":"2026-12-12T09:19:14.992Z","kind":"lifecycle","op":"create","detail":"task","target":"tydq518gwr","actor":"unknown","id":"b6dd3e72-28da-4b6e-a4e7-2402e373d4bf"}
+{"ts":"2026-12-12T09:20:24.187Z","kind":"body","target":"tydq518gwr","id":"6d05dee9-97d0-4b25-9598-239a2b6d0028"}
+{"ts":"2026-12-12T09:20:25.321Z","kind":"body","target":"tydq518gwr","id":"67f65240-36ef-4f71-93fb-e5830a3ea67e"}
+{"ts":"2026-12-12T09:20:26.687Z","kind":"body","target":"tydq518gwr","id":"3e462cb1-e419-4608-94b3-4970e18ba951"}
+{"ts":"2026-12-12T09:20:51.325Z","kind":"frontmatter","actor":"fdobytgdoc2rss2t9mq0","field":"status","from":"Backlog","to":"Active","actorKind":"agent","target":"tydq518gwr","id":"b05a31eb-f7de-4294-99e2-e291ddd81dc2"}
+{"ts":"2026-12-12T09:20:51.325Z","kind":"frontmatter","actor":"fdobytgdoc2rss2t9mq0","field":"actual_start","from":"","to":"2026-12-12 18:20","actorKind":"agent","target":"tydq518gwr","id":"6b46c2ee-080f-4750-86ce-4335494c8025"}
+{"ts":"2026-12-12T09:28:26.193Z","kind":"body","target":"tydq518gwr","id":"85528e4a-c097-407f-8382-bf4c5e4c460c"}
+{"ts":"2026-12-12T09:28:28.168Z","kind":"frontmatter","actor":"fdobytgdoc2rss2t9mq0","field":"status","from":"Active","to":"Review","actorKind":"agent","target":"tydq518gwr","id":"74511758-085f-421b-82f8-b467496b755a"}
+{"ts":"2026-12-12T09:28:28.168Z","kind":"frontmatter","actor":"fdobytgdoc2rss2t9mq0","field":"actual_end","from":"","to":"2026-12-12 18:28","actorKind":"agent","target":"tydq518gwr","id":"fac1ed51-363a-45ee-9fd8-fa0636b15252"}
+{"ts":"2026-12-12T09:35:16.906Z","kind":"body","target":"tydq518gwr","id":"95d7e2b9-62ac-4e38-b9e2-33c6f8f39f42"}
+{"ts":"2026-12-12T09:35:19.062Z","kind":"body","target":"tydq518gwr","id":"bd94293e-5096-463f-a614-fc8035ee50f5"}
+{"ts":"2026-12-12T09:35:20.265Z","kind":"body","target":"tydq518gwr","id":"18bc6d26-1cfd-44bc-86ea-d307f39559b7"}
+{"ts":"2026-12-12T09:35:21.220Z","kind":"body","target":"tydq518gwr","id":"3e3c3a4e-8b5d-4360-be23-3f35ac21b7c7"}
+{"ts":"2026-12-12T09:35:22.380Z","kind":"body","target":"tydq518gwr","id":"a9b4a69d-0a45-49a8-bebf-00aca06e477e"}
+{"ts":"2026-12-12T09:35:22.763Z","kind":"body","target":"tydq518gwr","id":"e6e1b08d-73aa-42f7-8091-f294b9f898aa"}
+{"ts":"2026-12-12T09:35:46.619Z","kind":"body","target":"tydq518gwr","id":"e44477bc-0a81-48d9-bd02-6a98635c641c"}

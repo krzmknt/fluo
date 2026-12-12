@@ -1,0 +1,18 @@
+ライブラリ,層,ライセンス,最新版と公開日,保守の状況,対応 OS と制約
+cpal,録音,Apache-2.0,0.18.2(2026-08-16),活発(最後の変更 2026-12-10),macOS、Windows、Linux。macOS は 14.2 以上が要ると配布元が記す(録音だけに使う場合にも当てはまる)
+rubato,録音,MIT または Apache-2.0,5.1.1(2026-12-10),活発(最後の変更 2026-12-10),OS の制約なし
+objc2-av-foundation,録音,Zlib または Apache-2.0 または MIT,0.3.2,未確認(版と公開日、保守の状況は配布元で確かめていない),macOS だけ。マイク権限の状態の問い合わせと確認の窓の表示に使う。objc2(MIT)と block2(MIT)を伴う
+whisper.cpp,音声認識,MIT,v1.9.6(2026-11)。この版のソースを音声認識のパッケージに取り込んである,活発(最後の変更 2026-12-11),macOS、Windows、Linux。Apple Silicon では GPU(Metal)で推論する
+whisper-rs,音声認識(使わない),Unlicense,0.16.0(2026-03-12),停滞。配布元が GitHub から Codeberg へ移り、2026-03-14 から変更がない。同梱する whisper.cpp が 1.8.3 に固定されている,macOS、Windows、Linux。Metal を使う設定がある
+llama.cpp,整形(LLM 整形),MIT,v1.1.1(2026-12-04),非常に活発(最後の変更 2026-12-11),macOS、Windows、Linux。macOS では Metal が初めから有効
+llama-cpp-2,整形(LLM 整形),MIT または Apache-2.0,0.1.161(2026-11-03),活発(最後の変更 2026-12-11)。版の番号が互換性を表さないと配布元が記す,macOS、Windows、Linux。Metal を使う設定がある
+ureq,整形(LLM 整形)と音声認識のクラウド実行、モデルのファイルの取得,MIT または Apache-2.0,2 系(版と公開日は配布元で確かめていない),未確認,macOS、Windows、Linux。待ち合わせの仕組み(非同期の実行基盤)を持ち込まない。クラウド実行は制御部のスレッドで結果が出るまで待つので、これで足りる
+reqwest,整形(LLM 整形)と音声認識のクラウド実行(不採用),MIT または Apache-2.0,0.13.5(2026-09-08),活発(最後の変更 2026-12-10),macOS、Windows、Linux。モデルのファイルの取得が ureq を使うので、通信のライブラリを 1 つにそろえた
+security-framework,クラウド実行(API キー),MIT または Apache-2.0,3 系(版と公開日は配布元で確かめていない),未確認,macOS などの Apple の OS だけ。キーチェーンの項目の読み書きに使う
+rpassword,クラウド実行(API キー),Apache-2.0,7 系(版と公開日は配布元で確かめていない),未確認,macOS、Windows、Linux。端末で入力を画面に写さずに受ける
+objc2 と objc2-foundation,貼り付け,MIT,objc2 0.6.5、objc2-foundation 0.3.2(公開日は未確認),未確認(版と公開元の記載だけを 2026-12-12 に確かめた),macOS などの Apple の OS だけ。macOS の API を Rust から呼ぶための土台で、クリップボードやキー操作の機能は持たない
+arboard,貼り付け(不採用),MIT または Apache-2.0,3.7.0(2026-10-15),活発(最後の変更 2026-12-09),macOS、Windows、Linux(X11)。Wayland は別の設定が要り、動かないデスクトップ環境がある。文字列と画像しか読み書きできない
+enigo,貼り付け(不採用),MIT,0.6.1(2025-08-28),変更は続くが、公開は 15 か月止まっている,macOS、Windows、Linux(X11)。Wayland は試験的。macOS ではアクセシビリティの許可が要る
+global-hotkey,ホットキー,Apache-2.0 または MIT,0.11.0(2026-12-03),活発(最後の変更 2026-12-03),macOS、Windows、Linux(X11 のみ)。Wayland は非対応。macOS ではメインスレッドでイベントの待ち受けを回す必要がある
+tray-icon,メニューバー表示,MIT または Apache-2.0,0.28.0(2026-12-03),活発(最後の変更 2026-12-03),macOS、Windows、Linux。macOS ではメインスレッドでイベントの待ち受けを回す必要がある。Linux は GTK などの追加のライブラリが要る
+resvg,メニューバー表示,Apache-2.0 または MIT,0.51.0(公開日は未確認),未確認(版とライセンスの記載だけを 2026-12-12 に確かめた),OS の制約なし。文字と画像の読み込みの機能は外して組み込む

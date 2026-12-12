@@ -1,0 +1,24 @@
+層,呼び口,関数,受け取るもの,返すもの,呼ばれるスレッド
+録音,Recorder,configure(config),設定ファイルの中身(Config),なし。録音の上限の長さを設定の値に替える。次の録音から効く,制御部のスレッド(起動時と設定が変わるたび。録音中と処理中には呼ばれない)
+録音,Recorder,permission(),なし,マイク権限の状態(Permission: 許可済み、未確認、拒否),制御部のスレッド
+録音,Recorder,start(),なし,なし。マイクからの取り込みを始める,制御部のスレッド
+録音,Recorder,stop(),なし,録音の結果(Recording)。16 kHz・モノラルで前後の無音を切り落とした発話(Utterance)か、発話なし,制御部のスレッド
+録音,Recorder,cancel(),なし,なし。取り込みを止めて捨てる,制御部のスレッド
+音声認識,Transcriber,configure(config),設定ファイルの中身(Config),なし。モデルの読み込みなど時間のかかる用意をここで始める。自分が使われない設定のときは何もしない,制御部のスレッド(起動時と設定が変わるたび。録音中と処理中には呼ばれない)
+音声認識,Transcriber,readiness(),なし,いま発話を受け取れるか(Readiness)。受け取れる、モデルのファイルを取得している(進み具合つき)、使えない(クラウド実行で API キーが設定されていない)のどれか,制御部のスレッド(起動時、設定が変わるたび、開始の通知のたび)
+音声認識,Transcriber,"transcribe(utterance, hints)",発話(Utterance)と、ユーザー辞書の表記の一覧,生テキスト(RawText),制御部のスレッド
+規則整形,RuleFormatter,configure(config),設定ファイルの中身(Config),なし。フィラーの一覧を、設定の足す語と外す語で作り直す,制御部のスレッド(起動時と設定が変わるたび)
+規則整形,RuleFormatter,"format(raw, dictionary)",生テキスト(RawText)とユーザー辞書(UserDictionary),規則整形を終えた文字列(FormattedText),制御部のスレッド
+LLM 整形,LlmFormatter,configure(config),設定ファイルの中身(Config),なし。約束は音声認識の configure と同じ,制御部のスレッド(起動時と設定が変わるたび)
+LLM 整形,LlmFormatter,"format(text, dictionary)",規則整形を終えた文字列(FormattedText)とユーザー辞書(UserDictionary),整形済みテキスト(FormattedText),制御部のスレッド
+貼り付け,Paster,permission(),なし,アクセシビリティ権限の状態(Permission),制御部のスレッド
+貼り付け,Paster,paste(text),整形済みテキスト(FormattedText),貼り付けの結果(PasteOutcome)。貼り付けたか、貼り付けできずクリップボードに残したか,制御部のスレッド
+ホットキー,HotkeyLayer,"register(combo, mode)",組合せ(HotkeyCombo)と、押下式かトグル式か(HotkeyMode),なし。登録済みの組合せは外してから登録する,メインスレッド(起動時と、組合せか方式が変わるたび)
+ホットキー,HotkeyLayer,unregister(),なし,なし,メインスレッド(終了時)
+ホットキー,HotkeyLayer,pump(),なし,なし。届いている押した・離したの通知を、開始・終了の通知に変えて制御部へ送る,メインスレッド(待ち受けが 1 回まわるたび)
+メニューバー表示,MenubarLayer,status_sink(),なし,状態の送り口(StatusSink),メインスレッド(起動時)
+メニューバー表示,MenubarLayer,run(on_event),待ち受けの知らせ(MenubarEvent)を受ける関数,なし。終了の項目が選ばれるまで戻らない。待ち受けが 1 回まわるたび(50 ミリ秒以内の間隔)に Tick、項目で設定が替えられるたびに Change(SettingChange)を知らせる,メインスレッド
+メニューバー表示,StatusSink,show(status),状態、直近のエラー、設定の誤り、知らせ(Status),なし。メインスレッドの待ち受けへ伝言を送るだけにする,制御部のスレッド(起動時と、中身が変わるたび)
+メニューバー表示,StatusSink,settings_changed(config),いま効いている設定ファイルの中身(Config),なし,制御部のスレッド(起動時と、設定が読み直されるたび)
+制御部,TriggerSink,trigger(trigger),開始・終了の通知(Trigger: Start、Stop),なし。すぐに戻る,どのスレッドでもよい
+制御部,TriggerSink,state(),なし,いまの状態(State)。トグル式のホットキーが、次に送る通知を決めるのに使う,どのスレッドでもよい

@@ -1,0 +1,21 @@
+figure {
+  schemaVersion: 1;
+  node hotkey "ホットキー" { frame: { x: 0; y: 0; width: 160; height: 60; }; }
+
+  node control "常駐アプリの制御部\n(自作)" {
+    frame: { x: 320; y: 0; width: 200; height: 60; };
+    color: blue;
+  }
+
+  node menubar "メニューバー表示" { frame: { x: 680; y: 0; width: 160; height: 60; }; }
+  node record "録音" { frame: { x: 0; y: 180; width: 160; height: 60; }; }
+  node asr "音声認識" { frame: { x: 220; y: 180; width: 160; height: 60; }; }
+  node format "整形" { frame: { x: 460; y: 180; width: 160; height: 60; }; }
+  node paste "貼り付け" { frame: { x: 680; y: 180; width: 160; height: 60; }; }
+  edge hotkey -> control "開始・終了" {}
+  edge control -> menubar "状態" {}
+  edge control -> record "" {}
+  edge control -> asr "" {}
+  edge control -> format "" {}
+  edge control -> paste "" {}
+}

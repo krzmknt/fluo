@@ -1,0 +1,34 @@
+figure {
+  schemaVersion: 1;
+  node hotkey "ホットキー" { frame: { x: 0; y: 0; width: 140; height: 60; }; }
+  node record "録音" { frame: { x: 200; y: 0; width: 140; height: 60; }; }
+  node asr "音声認識" { frame: { x: 400; y: 0; width: 140; height: 60; }; }
+  node rule "規則整形" { frame: { x: 600; y: 0; width: 140; height: 60; }; }
+  node llm "LLM 整形" { frame: { x: 800; y: 0; width: 140; height: 60; }; }
+  node paste "貼り付け" { frame: { x: 1000; y: 0; width: 140; height: 60; }; }
+
+  node asrApi "音声認識の API\n(クラウド実行)" {
+    frame: { x: 400; y: 160; width: 140; height: 60; };
+    border: dashed;
+  }
+
+  node llmApi "言語モデルの API\n(クラウド実行)" {
+    frame: { x: 800; y: 160; width: 140; height: 60; };
+    border: dashed;
+  }
+
+  edge hotkey -> record "" {}
+  edge record -> asr "" {}
+  edge asr -> rule "" {}
+
+  edge asr -> asrApi "発話" {
+    line: { style: dashed; };
+  }
+
+  edge rule -> llm "" {}
+  edge llm -> paste "" {}
+
+  edge llm -> llmApi "生テキスト" {
+    line: { style: dashed; };
+  }
+}
