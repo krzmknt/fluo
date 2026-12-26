@@ -7,3 +7,4 @@
 API キー,macOS のキーチェーン(サービスの名前 fluo、アカウントの名前は事業者の名前),なし,キーチェーンの項目
 常駐アプリが 1 つだけ動いていることの印,~/Library/Application Support/fluo/fluo.lock,FLUO_DATA_DIR(ディレクトリ),動いている常駐アプリのプロセスの番号を書いたファイル。常駐アプリが OS のファイルの鍵を掛けて持つ
 権限の案内を済ませた印,~/Library/Application Support/fluo/permission-guide-shown,FLUO_DATA_DIR(ディレクトリ),空のファイル。あれば、起動時に権限の案内を自分からは始めない
+保存した音声,~/Library/Application Support/fluo/recordings/ の下に録音ごとのディレクトリ(名前は録音を始めた時刻のミリ秒),FLUO_DATA_DIR(recordings の親のディレクトリ),録音中は part-0001.wav から順の区切り、止めた後は audio.wav(どれも 16 kHz・モノラル・16 ビットの WAV)。処理が失敗したものには空のファイル failed。ディレクトリは 0700、ファイルは 0600

@@ -1,0 +1,26 @@
+[package]
+name = "fluo-cloud"
+description = "クラウド実行: 音声認識と LLM 整形を外部事業者の API で行う"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+fluo-core = { workspace = true }
+# 整形プロンプトと意味改変の検査を、ローカル実行と共通に使う。llama.cpp は要らないので、
+# 既定の機能(llama)を外す。このパッケージだけをビルドするとき、cmake なしで通る。
+fluo-llm = { path = "../fluo-llm", default-features = false }
+# 通信。モデルのファイルの取得(fluo-models)と同じライブラリにそろえる。
+ureq = { workspace = true }
+serde_json = "1"
+# macOS のキーチェーン。
+security-framework = "3"
+# API キーの入力を画面に写さずに受ける。
+rpassword = "7"
+# 当月を利用者の時刻で決める(localtime_r)。
+libc = "0.2"
+
+[dev-dependencies]
+# クラウド実行の失敗からローカル実行でやり直す流れを、制御部につないで確かめる。
+fluo-control = { workspace = true }
+tempfile = { workspace = true }

@@ -1,0 +1,27 @@
+[package]
+name = "fluo"
+description = "Fluo の常駐アプリ(単一の実行ファイル)"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "fluo"
+path = "src/main.rs"
+
+[dependencies]
+fluo-core = { workspace = true }
+fluo-config = { workspace = true }
+fluo-control = { workspace = true }
+fluo-record = { workspace = true }
+fluo-asr = { workspace = true }
+fluo-rules = { workspace = true }
+fluo-llm = { workspace = true }
+fluo-paste = { workspace = true }
+fluo-hotkey = { workspace = true }
+fluo-menubar = { workspace = true }
+fluo-cloud = { workspace = true }
+fluo-preview = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

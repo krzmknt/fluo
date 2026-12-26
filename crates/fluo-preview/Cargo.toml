@@ -1,0 +1,20 @@
+[package]
+name = "fluo-preview"
+description = "途中経過の表示の層"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+fluo-core = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSAttributedString", "NSDictionary", "NSGeometry", "NSObjCRuntime", "NSValue", "NSArray", "NSEnumerator"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSWindow", "NSPanel", "NSView", "NSControl", "NSTextField", "NSColor", "NSFont", "NSScreen", "NSBox", "NSEvent", "NSAttributedString", "NSGraphics", "NSText", "NSParagraphStyle", "objc2-core-foundation"] }
+
+# examples/grow_check.rs が作ったウィンドウの大きさを、examples/opacity_spot_check.rs が
+# 背景の色と位置を読む。
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSEnumerator"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSWindow", "NSView", "NSScreen", "NSColor", "NSBitmapImageRep", "NSImageRep", "NSGraphics"] }

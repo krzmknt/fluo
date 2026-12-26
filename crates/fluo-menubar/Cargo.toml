@@ -1,0 +1,22 @@
+[package]
+name = "fluo-menubar"
+description = "メニューバー表示の層"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+fluo-core = { workspace = true }
+resvg = { version = "0.51", default-features = false }
+libc = "0.2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+tray-icon = { version = "0.28", default-features = false }
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "block2", "NSString", "NSDate", "NSRunLoop", "NSThread", "NSTimer", "NSDictionary", "NSValue", "NSObjCRuntime"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSRunningApplication", "NSSound", "NSEvent", "NSGraphics", "NSWindow", "NSPanel", "NSView", "NSControl", "NSTextField", "NSColor", "NSFont", "NSScreen", "NSBox", "NSMenu", "NSMenuItem", "NSSlider", "NSText", "NSAttributedString", "objc2-core-foundation"] }
+objc2-av-foundation = { version = "0.3", default-features = false, features = ["std", "AVCaptureDevice", "AVMediaFormat", "block2"] }
+block2 = "0.6"
+
+[dev-dependencies]
+tempfile = { workspace = true }

@@ -1,0 +1,9 @@
+[package]
+name = "fluo-rules"
+description = "規則整形"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+fluo-core = { workspace = true }

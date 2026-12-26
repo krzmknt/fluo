@@ -1,6 +1,6 @@
 ---
 title: ホットキーを Control と Option だけ(修飾キーのみ)にする
-status: Review
+status: Done
 assignee: ''
 reviewer: ''
 planned_start: '2026-12-12 19:00'

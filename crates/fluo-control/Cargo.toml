@@ -1,0 +1,13 @@
+[package]
+name = "fluo-control"
+description = "制御部: ホットキーの通知を受けて各層を順に呼び、状態をメニューバー表示へ伝える"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+fluo-core = { workspace = true }
+
+[dev-dependencies]
+fluo-config = { workspace = true }
+tempfile = { workspace = true }

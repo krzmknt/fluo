@@ -1,0 +1,8 @@
+アプリ,バンドル ID,リモート先
+Windows App(旧 Microsoft Remote Desktop),com.microsoft.rdc.macos,Windows(リモートデスクトップ)
+Microsoft Remote Desktop の以前の版とベータ版,com.microsoft.rdc.mac / com.microsoft.rdc.osx.beta / com.microsoft.rdc.macos.beta,Windows(リモートデスクトップ)
+Citrix Workspace(リモート先の画面),com.citrix.receiver.icaviewer.mac,Windows(仮想デスクトップ)
+Horizon Client(VMware、Omnissa),com.vmware.horizon / com.omnissa.horizon.client.mac,Windows(仮想デスクトップ)
+VMware Fusion,com.vmware.fusion,仮想マシン
+Parallels Desktop,com.parallels.desktop.console,仮想マシン
+VirtualBox,org.virtualbox.app.VirtualBoxVM,仮想マシン

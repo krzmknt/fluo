@@ -1,0 +1,33 @@
+[package]
+name = "fluo-llm"
+description = "LLM 整形(ローカル実行)と、クラウド実行でも使う整形プロンプトと意味改変の検査"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[features]
+default = ["llama"]
+# llama.cpp を組み込む。外すと、整形プロンプト、意味改変の検査、分割だけが残り、
+# ローカル実行の整形は読み込みで失敗する(cmake のない環境でテストするときに外す)。
+llama = ["dep:llama-cpp-2"]
+
+[dependencies]
+fluo-core = { workspace = true }
+fluo-models = { workspace = true }
+# llama.cpp の結合。Apple Silicon の GPU(Metal)で推論する。OpenMP と common は使わない。
+# 版の番号が互換性を表さないと配布元が記すので、版を固定する。
+# ビルドには cmake と、bindgen が使う clang(Xcode のコマンドラインツール)が要る。
+llama-cpp-2 = { version = "=0.1.161", default-features = false, features = ["metal"], optional = true }
+
+[dev-dependencies]
+fluo-rules = { workspace = true }
+tempfile = { workspace = true }
+ureq = { workspace = true }
+
+[[example]]
+name = "format_samples"
+required-features = ["llama"]
+
+[[example]]
+name = "format_text"
+required-features = ["llama"]

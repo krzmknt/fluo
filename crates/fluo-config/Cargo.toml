@@ -1,0 +1,14 @@
+[package]
+name = "fluo-config"
+description = "設定: 設定ファイルとユーザー辞書の読み込み、既定値、変更の検知と読み直し"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+fluo-core = { workspace = true }
+toml = { workspace = true }
+toml_edit = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

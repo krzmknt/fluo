@@ -1,0 +1,22 @@
+[package]
+name = "fluo-hotkey"
+description = "ホットキーの層"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+fluo-core = { workspace = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+global-hotkey = "0.11"
+# マウスのボタンの押した・離したの写しを受け取る(mouse_monitor.rs)。
+objc2 = "0.6"
+block2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "block2", "NSEvent"] }
+
+# 実機の確認用の例(examples/probe.rs)が、メインスレッドの待ち受けを回すのに使う。
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSDate", "NSRunLoop"] }
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSApplication", "NSResponder", "NSRunningApplication", "NSEvent"] }

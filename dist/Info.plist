@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ja</string>
+	<key>CFBundleName</key>
+	<string>Fluo</string>
+	<key>CFBundleDisplayName</key>
+	<string>Fluo</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.krzmknt.fluo</string>
+	<key>CFBundleExecutable</key>
+	<string>fluo</string>
+	<key>CFBundleIconFile</key>
+	<string>Fluo</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleShortVersionString</key>
+	<string>@VERSION@</string>
+	<key>CFBundleVersion</key>
+	<string>@VERSION@</string>
+	<key>CFBundleGetInfoString</key>
+	<string>Fluo: voice input that formats your speech and pastes it</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.2</string>
+	<key>LSArchitecturePriority</key>
+	<array>
+		<string>arm64</string>
+	</array>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Fluo uses the microphone to record what you say while the hotkey is pressed, then pastes it as formatted text.</string>
+</dict>
+</plist>

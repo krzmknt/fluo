@@ -1,0 +1,271 @@
+# 評価用のユーザー辞書。台本(script.toml)の専門用語入りの発話に出る語を登録してある。
+# 書式は常駐アプリのユーザー辞書(~/.config/fluo/dictionary.toml)と同じ。
+# word は登録する表記、readings は読みや誤った表記(省ける)。
+#
+# readings は、その読みが別の語として日常の文に出にくいものだけに付けてある
+# (「ラスト」「ビュー」「ゴー」「メイン」のような読みは、置き換えると日常の文を壊すので付けない)。
+# 長い語を先に並べる(「Claude Code」を「Claude」より先に)。
+
+[[entry]]
+word = "App Store Connect"
+readings = ["アップストアコネクト", "アップストアーコネクト"]
+
+[[entry]]
+word = "Docker Compose"
+readings = ["ドッカーコンポーズ"]
+
+[[entry]]
+word = "Apple Silicon"
+readings = ["アップルシリコン"]
+
+[[entry]]
+word = "Claude Code"
+readings = ["クロードコード"]
+
+[[entry]]
+word = "CLAUDE.md"
+readings = ["クロードエムディー", "クロードMD"]
+
+[[entry]]
+word = "large-v3-turbo"
+readings = ["ラージブイスリーターボ", "ラージV3ターボ"]
+
+[[entry]]
+word = "large-v3"
+readings = ["ラージブイスリー", "ラージV3"]
+
+[[entry]]
+word = "rust-analyzer"
+readings = ["ラストアナライザー"]
+
+[[entry]]
+word = "package.json"
+readings = ["パッケージジェイソン", "パッケージJSON"]
+
+[[entry]]
+word = "whisper.cpp"
+readings = ["ウィスパーシーピーピー", "ウィスパーCPP"]
+
+[[entry]]
+word = "llama.cpp"
+readings = ["ラマシーピーピー", "ラマCPP"]
+
+[[entry]]
+word = "Google Play"
+readings = ["グーグルプレイ"]
+
+[[entry]]
+word = "PostgreSQL"
+readings = ["ポストグレスキューエル", "ポストグレSQL", "ポストグレスSQL"]
+
+[[entry]]
+word = "TypeScript"
+readings = ["タイプスクリプト"]
+
+[[entry]]
+word = "JavaScript"
+readings = ["ジャバスクリプト"]
+
+[[entry]]
+word = "Kubernetes"
+readings = ["クーバネティス", "クバネティス", "クーベネティス"]
+
+[[entry]]
+word = "Dependabot"
+readings = ["ディペンダボット"]
+
+[[entry]]
+word = "Prometheus"
+readings = ["プロメテウス"]
+
+[[entry]]
+word = "Playwright"
+readings = ["プレイライト"]
+
+[[entry]]
+word = "CloudFront"
+readings = ["クラウドフロント"]
+
+[[entry]]
+word = "TestFlight"
+readings = ["テストフライト"]
+
+[[entry]]
+word = "PgBouncer"
+readings = ["ピージーバウンサー", "PGバウンサー"]
+
+[[entry]]
+word = "Terraform"
+readings = ["テラフォーム"]
+
+[[entry]]
+word = "localhost"
+readings = ["ローカルホスト"]
+
+[[entry]]
+word = "Homebrew"
+readings = ["ホームブルー"]
+
+[[entry]]
+word = "Prettier"
+readings = ["プリティア", "プリティアー"]
+
+[[entry]]
+word = "VS Code"
+readings = ["ブイエスコード", "VSコード"]
+
+[[entry]]
+word = "GraphQL"
+readings = ["グラフキューエル", "グラフQL"]
+
+[[entry]]
+word = "Next.js"
+readings = ["ネクストジェーエス", "ネクストJS"]
+
+[[entry]]
+word = "Node.js"
+readings = ["ノードジェーエス", "ノードJS"]
+
+[[entry]]
+word = "OpenAPI"
+readings = ["オープンエーピーアイ", "オープンAPI"]
+
+[[entry]]
+word = "useMemo"
+readings = ["ユーズメモ"]
+
+[[entry]]
+word = "Fargate"
+readings = ["ファーゲート"]
+
+[[entry]]
+word = "Zustand"
+readings = ["ズスタンド"]
+
+[[entry]]
+word = "Grafana"
+readings = ["グラファナ"]
+
+[[entry]]
+word = "Android"
+readings = ["アンドロイド"]
+
+[[entry]]
+word = "Whisper"
+readings = ["ウィスパー"]
+
+[[entry]]
+word = "GitHub"
+readings = ["ギットハブ"]
+
+[[entry]]
+word = "Docker"
+readings = ["ドッカー"]
+
+[[entry]]
+word = "Python"
+readings = ["パイソン"]
+
+[[entry]]
+word = "Vitest"
+readings = ["ヴィテスト", "ビテスト"]
+
+[[entry]]
+word = "Svelte"
+readings = ["スベルト", "スヴェルト"]
+
+[[entry]]
+word = "Vercel"
+readings = ["バーセル", "ヴァーセル"]
+
+[[entry]]
+word = "Claude"
+readings = ["クロード"]
+
+[[entry]]
+word = "Lambda"
+readings = ["ラムダ"]
+
+[[entry]]
+word = "rustup"
+readings = ["ラストアップ"]
+
+[[entry]]
+word = "README"
+readings = ["リードミー"]
+
+[[entry]]
+word = "Aurora"
+
+[[entry]]
+word = "React"
+readings = ["リアクト"]
+
+[[entry]]
+word = "Redis"
+readings = ["レディス"]
+
+[[entry]]
+word = "Redux"
+readings = ["リダックス"]
+
+[[entry]]
+word = "Slack"
+readings = ["スラック"]
+
+[[entry]]
+word = "Nginx"
+readings = ["エンジンエックス", "エンジンX"]
+
+[[entry]]
+word = "MySQL"
+readings = ["マイエスキューエル", "マイSQL"]
+
+[[entry]]
+word = "OAuth"
+readings = ["オーオース"]
+
+[[entry]]
+word = "tokio"
+
+[[entry]]
+word = "Fluo"
+readings = ["フルオ"]
+
+[[entry]]
+word = "Jest"
+readings = ["ジェスト"]
+
+[[entry]]
+word = "Rust"
+
+[[entry]]
+word = "WebP"
+readings = ["ウェッピー"]
+
+[[entry]]
+word = "Loki"
+
+[[entry]]
+word = "pnpm"
+
+[[entry]]
+word = "npm"
+
+[[entry]]
+word = "Vue"
+
+[[entry]]
+word = "Git"
+
+[[entry]]
+word = "JWT"
+
+[[entry]]
+word = "E2E"
+
+[[entry]]
+word = "ECS"
+
+[[entry]]
+word = "S3"

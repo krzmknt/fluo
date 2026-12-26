@@ -1,0 +1,11 @@
+[package]
+name = "fluo-core"
+description = "共通の部分: 制御部が各層を呼ぶ呼び口、受け渡すデータ、エラー、置き場所、ログ"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+tempfile = { workspace = true }

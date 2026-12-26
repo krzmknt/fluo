@@ -1,0 +1,103 @@
+name: Release
+
+# v<版> のタグを push すると、テスト、ビルド、署名をして、GitHub Releases に
+# 配布物、検査値、最新の版の知らせ(latest.txt)を公開する。
+# 登録が要る秘密の値と手順は README.md の「配布物」を見る。
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    # macos-14 以降の GitHub のランナーは Apple Silicon である。
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 版とタグが合うことを確かめる
+        run: |
+          version=$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version *= *"\(.*\)"/\1/p' Cargo.toml)
+          if [ -z "$version" ]; then
+            echo "::error::Cargo.toml の [workspace.package] に version がない"
+            exit 1
+          fi
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::タグ $GITHUB_REF_NAME と Cargo.toml の版 $version が合わない(タグは v$version にする)"
+            exit 1
+          fi
+          echo "FLUO_VERSION=$version" >>"$GITHUB_ENV"
+
+      # 署名の証明書を扱う段があるので、第三者のアクション(ビルドのキャッシュなど)は使わない。
+      - name: Rust を用意する
+        run: rustup toolchain install stable --profile minimal --target aarch64-apple-darwin && rustup default stable
+
+      - name: テスト
+        run: cargo test --workspace --locked
+
+      - name: 署名の証明書を一時のキーチェーンに入れる
+        env:
+          P12_BASE64: ${{ secrets.FLUO_SIGN_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.FLUO_SIGN_P12_PASSWORD }}
+          IDENTITY_NAME: ${{ vars.FLUO_SIGN_IDENTITY }}
+        run: |
+          if [ -z "$P12_BASE64" ] || [ -z "$P12_PASSWORD" ]; then
+            echo "::error::秘密の値 FLUO_SIGN_P12_BASE64 と FLUO_SIGN_P12_PASSWORD を登録する(README.md の「配布物」)"
+            exit 1
+          fi
+          keychain="$RUNNER_TEMP/fluo-sign.keychain-db"
+          keychain_password=$(openssl rand -hex 24)
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          p12="$RUNNER_TEMP/fluo-sign.p12"
+          printf '%s' "$P12_BASE64" | base64 --decode >"$p12"
+          security import "$p12" -k "$keychain" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          rm -f "$p12"
+          # codesign が鍵を使うときに、許可を求める窓を出さないようにする。
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$keychain_password" "$keychain" >/dev/null
+          # 既存の検索先に、一時のキーチェーンを足す。
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          # 署名に使う証明書。登録した名前がなければ、一時のキーチェーンの最初の証明書
+          # (の SHA-1)を使う。自作の証明書は信頼の登録がなくても署名に使える。
+          identity="$IDENTITY_NAME"
+          if [ -z "$identity" ]; then
+            identity=$(security find-identity -p codesigning "$keychain" | awk '/^ *1\)/ { print $2; exit }')
+          fi
+          if [ -z "$identity" ]; then
+            echo "::error::p12 に署名の証明書が見つからない"
+            exit 1
+          fi
+          echo "FLUO_SIGN_IDENTITY=$identity" >>"$GITHUB_ENV"
+          echo "FLUO_SIGN_KEYCHAIN=$keychain" >>"$GITHUB_ENV"
+
+      - name: 配布物を作る
+        run: sh scripts/dist.sh
+
+      - name: GitHub Releases に公開する
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive="Fluo-$FLUO_VERSION-aarch64.tar.gz"
+          gh release create "$GITHUB_REF_NAME" \
+            "target/dist/$archive" \
+            "target/dist/$archive.sha256" \
+            "target/dist/latest.txt" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Fluo $FLUO_VERSION" \
+            --generate-notes \
+            --verify-tag \
+            --latest
+
+      - name: 一時のキーチェーンを消す
+        if: always()
+        run: |
+          if [ -n "${FLUO_SIGN_KEYCHAIN:-}" ]; then
+            security delete-keychain "$FLUO_SIGN_KEYCHAIN" || true
+          fi

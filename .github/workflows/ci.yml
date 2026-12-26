@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    # macos-14 以降の GitHub のランナーは Apple Silicon である。
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust を用意する
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - name: ビルド
+        run: cargo build --workspace --locked
+      - name: テスト
+        run: cargo test --workspace --locked
+      - name: 配布物を作れることを確かめる(その場かぎりの署名)
+        run: sh scripts/dist.sh
+      - name: インストール、更新、アンインストールを試す(一時ディレクトリへ。launchctl とキーチェーンには触れない)
+        run: |
+          t=$(mktemp -d)
+          export FLUO_NO_SYSTEM=1 FLUO_BASE_URL="file://$PWD/target/dist" \
+            FLUO_APP_DIR="$t/apps" FLUO_AGENT_DIR="$t/agents" \
+            FLUO_CONFIG_DIR="$t/config" FLUO_DATA_DIR="$t/data" FLUO_LOG_DIR="$t/logs"
+          sh scripts/install.sh
+          test -x "$t/apps/Fluo.app/Contents/MacOS/fluo"
+          plutil -lint "$t/agents/io.github.krzmknt.fluo.plist"
+          mkdir -p "$t/config" && echo keep >"$t/config/dictionary.toml"
+          sh scripts/install.sh
+          grep -q keep "$t/config/dictionary.toml"
+          sh scripts/install.sh uninstall
+          test ! -e "$t/apps/Fluo.app" && test ! -e "$t/agents/io.github.krzmknt.fluo.plist" && test ! -e "$t/config"

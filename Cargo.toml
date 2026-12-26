@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+fluo-core = { path = "crates/fluo-core" }
+fluo-models = { path = "crates/fluo-models" }
+fluo-config = { path = "crates/fluo-config" }
+fluo-control = { path = "crates/fluo-control" }
+fluo-record = { path = "crates/fluo-record" }
+fluo-asr = { path = "crates/fluo-asr" }
+fluo-rules = { path = "crates/fluo-rules" }
+fluo-llm = { path = "crates/fluo-llm" }
+fluo-paste = { path = "crates/fluo-paste" }
+fluo-hotkey = { path = "crates/fluo-hotkey" }
+fluo-menubar = { path = "crates/fluo-menubar" }
+fluo-cloud = { path = "crates/fluo-cloud" }
+fluo-preview = { path = "crates/fluo-preview" }
+
+sha2 = "0.10"
+tempfile = "3"
+toml = "0.8"
+toml_edit = "0.22"
+ureq = "2"

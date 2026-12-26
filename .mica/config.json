@@ -1,0 +1,8 @@
+{
+  "responder": {
+    "enabled": true,
+    "agent": "auto",
+    "models": {},
+    "timeoutSec": 30000
+  }
+}
